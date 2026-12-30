@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terms-of-service',
     '/cookie-settings',
     '/explore',
+    '/explore/provadia-travel-map',
     ...guideSlugs.map((slug) => `/explore/${slug}`),
   ];
 

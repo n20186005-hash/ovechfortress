@@ -1,3 +1,4 @@
+import { mapSlug, lang, copy } from '@/data/provadia-map';
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
@@ -53,6 +54,11 @@ export default async function HomePage({
         <HoursSection />
         <TicketsSection />
         <TransportSection />
+        <div className="max-w-4xl mx-auto px-4 py-6">
+          <a className="block p-4 rounded-xl border underline font-semibold text-center" href={'/' + locale + '/explore/' + mapSlug}>
+            {copy[0][lang[locale as Locale]]}
+          </a>
+        </div>
         <NearbyGuides locale={locale as Locale} limit={6} />
         <Gallery />
         <Reviews />

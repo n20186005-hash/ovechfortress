@@ -1,3 +1,5 @@
+import ProvadiaMap from '@/components/ProvadiaMap';
+import { mapSlug, lang, copy } from '@/data/provadia-map';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -15,7 +17,7 @@ import { guideMetadata } from '../metadata';
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
 export function generateStaticParams() {
-  return guideSlugs.map((slug) => ({ slug }));
+  return [...guideSlugs, mapSlug].map((slug) => ({ slug }));
 }
 
 function findGuide(locale: Locale, slug: string) {
@@ -27,6 +29,9 @@ function findGuide(locale: Locale, slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  if (slug === mapSlug && routing.locales.includes(locale)) {
+    return guideMetadata(locale, '/explore/' + slug, copy[1][lang[locale]], copy[2][lang[locale]]);
+  }
   const guide = findGuide(locale, slug);
   return guideMetadata(locale, `/explore/${slug}`, guide.title, guide.context);
 }
@@ -34,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuidePage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  if (slug === mapSlug && routing.locales.includes(locale)) return <ProvadiaMap locale={locale} />;
   const guide = findGuide(locale, slug);
   const t = await getTranslations('explore');
   const details = guideDetails(slug, locale);

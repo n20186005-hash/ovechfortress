@@ -1,3 +1,4 @@
+import { mapSlug, lang, copy } from '@/data/provadia-map';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import NearbyGuides from '@/components/NearbyGuides';
@@ -26,6 +27,11 @@ export default async function Explore({ params }: Props) {
           <LanguageToggle />
         </div>
         <h1 className="sr-only">{t('title')}</h1>
+        <div className="max-w-4xl mx-auto px-4 py-6">
+          <a className="block p-4 rounded-xl border underline font-semibold text-center" href={'/' + locale + '/explore/' + mapSlug}>
+            {copy[0][lang[locale as Locale]]}
+          </a>
+        </div>
         <NearbyGuides locale={locale} />
       </main>
       <Footer />
